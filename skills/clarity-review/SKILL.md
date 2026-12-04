@@ -124,6 +124,12 @@ the slice. Ignorance is the instrument.
      off.", "How a wrong score happens." — which hit headings and deks hardest.
      In a **section heading** the ban is absolute: flag any interrogative-word
      opener, fragment or complete sentence. Classify as `banned-form`.
+   - **Empty-intensifier sweep:** flag *actually*, *really*, *truly*,
+     *genuinely*, *simply* and *just* used for emphasis, since each implies a
+     contrast the text never states. Propose a word the surrounding text
+     supports ("run the same way every time, so IT can **actually** say yes" →
+     "so IT can **confidently** approve them"), or deletion. Classify as
+     `unearned-claim`. See the rubric's *Empty intensifiers* section.
 
 5. **Synthesize by consensus.** An entity the **majority** of the panel marks
    `NOT ESTABLISHED` at the level where it appears is a confirmed defect; a lone
