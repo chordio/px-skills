@@ -97,6 +97,26 @@ instance in marketing copy (site, deks, headings, publications); classify as
   question opening with an auxiliary — "Can the model tell?" — is outside this
   list and allowed.) (Humanizer §35 is the same rule on the clean axis.)
 
+## Empty intensifiers
+
+The humanizer house rules
+([shared/writing/humanizer-house-rules.md](../../../shared/writing/humanizer-house-rules.md),
+*Empty Intensifiers*) already treat *actually*, *really*, *genuinely*, *truly*,
+*simply* and *just* as filler on the clean axis. They are also a clarity defect,
+because a cold reader hears a contrast the text never states: "so IT can
+**actually** say yes" implies that IT says no today, and the piece never says so
+or why. Flag every instance; classify as `unearned-claim`, severity `fix`.
+
+- Fix: if the surrounding text supports a word that says *how*, use it: "run the
+  same way every time, so IT can **confidently** approve them" (the confidence
+  comes from the predictability the same sentence states). Otherwise delete the
+  word. Never swap in a word the text does not support; the house rule's warning
+  against smuggling in a new claim applies here too.
+- Allowed: inside a quote from someone else, or where the contrast is on the page.
+- Lower severity (`watch`): agreement intensifiers (*exactly*, *very close to*,
+  *almost exactly*) repeated across a piece or a batch of messages. Each is fine
+  alone; repeated, they read as filler and say nothing about what is shared.
+
 ## Defect classes (locked vocabulary)
 
 Classify each finding. Don't invent classes; use `other` + explanation if nothing fits.
