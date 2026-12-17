@@ -25,11 +25,14 @@ The pipeline is **artifact-driven** — each step writes a file, and the file is
 | Skill | Purpose | When to Use |
 |-------|---------|-------------|
 | **reference-ux** | Reverse-engineer a competitor's UX flow | Studying how another product solves a problem |
-| **clarity-review** | Cold-reader test for standalone clarity (curse-of-knowledge defense) | After humanizer, before publishing any article, post, or landing page |
+| **writing** | Router for prose: plan, draft, edit or revise a piece against the shared writing standards; sends independent checks to clarity-review | Outlining, drafting, tightening or addressing feedback on an article, post, landing page, spec or README |
+| **clarity-review** | Independent cold-reader review against the same standards: references that resolve, passages with a clear role (curse-of-knowledge defense) | After humanizer, before any human read or publication of an article, post, or landing page |
 
 Marketing-surface skills (hero sections, landing pages, social posts, AI imagery) live in the separate [px-marketing-skills](https://github.com/chordio/px-marketing-skills) bundle; the pipeline's announce step uses it when installed. Panel reviews (simulated expert twins) and twin creation live in Crit Club, a separate project, so no simulation of a real, named person ships in this repo; the review step uses them when installed.
 
 All design skills load curated taste references from the canonical checkout at `~/.px-skills/shared/design-taste/` — see [Design Taste References](#design-taste-references) below.
+
+The two writing skills share one body of knowledge at `~/.px-skills/shared/writing/`: [standards.md](shared/writing/standards.md) (universal principles, forms, precedence and how feedback becomes a rule), [checks.yml](shared/writing/checks.yml) (acceptance checks for the author, probes for the reviewer), [cases.yml](shared/writing/cases.yml) (routing and regression cases) and the humanizer [house rules](shared/writing/humanizer-house-rules.md). `writing` authors against them; `clarity-review` checks the result in a fresh context. A publication's own decisions (locale, terms, voice) stay in that project's style guide.
 
 ## Recommended external skills
 

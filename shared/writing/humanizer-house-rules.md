@@ -6,6 +6,8 @@ These are our own prose rules, layered **on top of** the
 plugin). We keep our rules in this separate file, rather than forking the
 skill, so upstream stays upstream and our layer stays maintainable.
 
+**Scope:** this file covers the *clean* band: how a sentence reads on its own. The principles for *clear* writing (references that resolve, one role per passage, reasons, frames, locale) live in [standards.md](./standards.md), shared by the `writing` skill and `clarity-review`. When a rule here and a standard overlap, the standard is the definition.
+
 **How to use:** run `humanizer` as normal, applying every pattern in its
 `SKILL.md`, then also apply the amendments and additional patterns below. They
 extend the same draft → audit → final loop; nothing here overrides upstream,
@@ -26,7 +28,7 @@ survivable).
 **Don't manufacture slop while adding soul.** Voice and edge are good, but they have failure modes. Even where the PERSONALITY section applies, the push for personality can backfire into a different kind of slop. Two brakes:
 
 - **Vague-but-punchy filler is still filler.** "That line is load-bearing," "does real work," "that's the whole game," "it's not nothing" — these feel like voice but say nothing. Replace with the concrete claim ("This distinction matters," "Legibility is the bar, not beauty").
-- **Avoid obscure or trendy idiom.** "Load-bearing," "galaxy-brained," "the long pole" read as insider tics. Favor plain words a first-time reader gets without decoding.
+- **Avoid obscure or trendy idiom.** "Load-bearing," "galaxy-brained," "the long pole" read as insider tics. Favor plain words a first-time reader gets without decoding. The same goes for conversational idiom and stock figures of speech ("a good deal of," "a great deal of," "left to its own devices," "drive you crazy," "in effect"), which often creep in when imitating a literary model. Imitate a model writer's structure, not their idiom.
 
 ### §7 (Overused "AI Vocabulary" Words) — extend the word list
 

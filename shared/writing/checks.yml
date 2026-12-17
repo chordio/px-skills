@@ -1,0 +1,64 @@
+# Writing checks, shared by authoring and review.
+# An author uses each check as an acceptance criterion before handing a draft
+# on. A reviewer uses it as a probe. Breaking a check is a candidate, not a
+# finding: see "Evidence threshold by mode" in standards.md.
+# Numbers in `principle` refer to Layer 1 of standards.md.
+
+opening:
+  claim:
+    principle: 1
+    check: Read only the headline, dek and first quarter. Can you state the claim and who it's for? If not, the claim arrives too late.
+  contribution:
+    principle: 1
+    check: Does the dek say what the piece does for the reader, in words the body delivers? Is every adjective in it argued later?
+
+passage:
+  role-map:
+    principle: 2
+    check: List each passage with one role (scene, evidence, claim, recommendation, definition). Flag any passage with no role, and any change of role with no transition.
+  scenario-boundary:
+    principle: 2
+    check: Is imagined material labeled once at the start, finished before analysis, and owned by the same person throughout? When an earlier scene returns, is it named?
+  example-count:
+    principle: 3
+    check: Count the examples in the first quarter. Cut any that appear once and carry no part of the argument.
+
+sentence:
+  given-new:
+    principle: 4
+    check: Read in order. At every definite noun phrase, pronoun and coined term, ask whether the page has already supplied its referent. Implied doesn't count.
+  reason:
+    principle: 5
+    check: Does every instruction to the reader ("try", "imagine", "read back") come with its reason within a sentence?
+  frame:
+    principle: 5
+    check: Is every list of examples introduced by the pattern it illustrates?
+  actor:
+    principle: 6
+    check: In each sentence that carries the argument, is the actor named in that sentence?
+  generalization:
+    principle: 7
+    check: Where a sentence moves from the example to a general claim, does it still depend on an incidental detail of the example?
+  figure:
+    principle: 8
+    check: Where a sentence says how to evaluate something, is the evaluation stated directly or compressed into a metaphor?
+
+surface:
+  verbs-and-idiom:
+    principle: 9
+    check: Search for generic verbs and conversational idiom. When one turns up, search for its class across the whole piece.
+  locale:
+    principle: 10
+    check: Search for spellings outside the publication's locale (for American English, -ise, -our, -ll-, judgement, fulfil).
+  banned-forms:
+    form: headlines-deks-headings
+    check: Flag every free-standing interrogative fragment, and every heading that opens with an interrogative word.
+  evidence:
+    principle: 11
+    check: Is each experience the author presents as firsthand actually firsthand? Is every hypothetical labeled?
+
+revision:
+  removals:
+    check: Does this round's note say what was removed as well as what was added?
+  feedback-log:
+    check: Is each reader comment logged with its cause and lesson before it's fixed, and resolved by class rather than by line?
