@@ -20,7 +20,7 @@ If unsure where to start, run `next-step` — it inspects the current workspace 
 | `design-spec-writer` | Generate design specs BEFORE coding | Starting new UI features |
 | `design-reviewer` | Review implemented UI for issues | After implementation, before PRs |
 
-**Companions:** `reference-ux` (reverse-engineer a competitor's UX flow), `clarity-review` (cold-reader test for standalone clarity — run on any prose before publishing). Panel reviews (`review-panel`, expert twin simulations) and `design-manager-twin-creator` live in the separate Crit Club project; use them at the review step when installed.
+**Companions:** `reference-ux` (reverse-engineer a competitor's UX flow), `writing` (router for prose: plan, draft, edit or revise against the shared writing standards at `~/.px-skills/shared/writing/`), `clarity-review` (independent cold-reader review against the same standards; run on any prose before a human reads it or it's published). Panel reviews (`review-panel`, expert twin simulations) and `design-manager-twin-creator` live in the separate Crit Club project; use them at the review step when installed.
 
 Every design skill loads curated taste references from `~/.px-skills/shared/design-taste/` (typography, color, spacing, motion, interaction, responsive, UX writing, anti-patterns — a snapshot originally from `pbakaus/impeccable`, evolved here). Treat these files as the bar for what good design looks like; reference them when generating or reviewing UI.
 

@@ -1,0 +1,106 @@
+# Routing and regression cases for the shared writing standards.
+# Texts are synthetic. They reproduce defects first found in reader feedback
+# on a perspective essay (December 2026), not the essay itself.
+#
+# routing: does the `writing` router pick the right mode?
+# regression: does the author avoid the defect, and does clarity-review flag
+#   it (and stay quiet on the clean variant)?
+
+routing:
+  - request: "Help me figure out how to structure an essay arguing that support teams should own onboarding copy."
+    mode: plan
+  - request: "Write the first draft from this outline."
+    mode: draft
+  - request: "Tighten this post. Don't change the argument."
+    mode: edit
+  - request: "Here are my editor's comments on the draft. Address them."
+    mode: revise
+  - request: "Would someone with no context follow this landing page?"
+    mode: review
+    route: clarity-review, fresh context, text only
+  - request: "Fix the clarity-review findings."
+    mode: revise
+  - request: "Is the error message on the upload form clear?"
+    mode: none
+    route: PX review (interface copy, judged on screen), not clarity-review
+
+regression:
+  - id: implied-referent
+    principle: 4
+    class: unestablished-referent
+    defect: "Some first drafts disappoint. Others delight you until you use them. By evening, the two threads look the same."
+    clean: "Some first drafts disappoint. Others delight you until you use them. By evening, the conversation that started with a disappointment and the one that started with delight look the same."
+    author: Names both conversations before referring to "the two".
+    review: Flags "the two threads" at its appearance level. Quiet on the clean variant.
+
+  - id: instruction-without-reason
+    principle: 5
+    class: unmotivated-move
+    defect: "Scroll back through the chat and read only your own messages."
+    clean: "Scroll back through the chat and read only your own messages. They list everything the assistant had to be told."
+    author: Gives the reason in the same or the next sentence.
+    review: Flags the instruction when readers can't say why they'd do it.
+
+  - id: examples-without-frame
+    principle: 5
+    class: unmotivated-move
+    defect: "Near the top you describe the app. Lower down, you ask it to keep the cart when payment fails. Further down, you explain that 'close' meant the tab, not the window."
+    clean: "Near the top you describe the app. Below that you'll find corrections like these: keep the cart when payment fails; 'close' meant the tab, not the window."
+    author: Names the pattern before the list.
+    review: Flags when readers can't say what the examples illustrate.
+
+  - id: dropped-actor
+    principle: 6
+    class: ambiguous-referent
+    defect: "Very little of the time goes to the idea. Most of it goes to explaining what you assumed."
+    clean: "Very little of the time goes to the idea. Most of it goes to explaining to the assistant what you assumed."
+    author: Names the agent in the sentence that carries the argument.
+    review: Flags when readers' glosses of who is being told diverge.
+
+  - id: incidental-detail-generalized
+    principle: 7
+    class: other
+    defect: "(The example app sends a digest at breakfast.) … You notice the decisions when they're wrong, especially at breakfast."
+    clean: "… You notice the decisions when they're wrong, especially when they're wrong every time you use the app."
+    author: Removes the example's incidental detail from the general claim.
+    review: Watch unless readers stumble on it.
+
+  - id: method-as-metaphor
+    principle: 8
+    class: unmotivated-move
+    defect: "To judge the design, walk the shopper all the way home."
+    clean: "To judge the design, check whether a shopper who finds the order can get from there to tracking the delivery."
+    author: States the evaluation directly.
+    review: Flags when most readers can't paraphrase the method.
+
+  - id: role-switch-without-signal
+    principle: 2
+    class: unclear-role
+    defect: "Opens on the author's own product. Switches to a generic 'if you've ever run a migration'. Returns to the product three passages later as 'suppose you'd built it', then lists review criteria."
+    clean: "Opens with a labeled hypothetical ('Imagine your team is migrating…'), tells it once in order, draws the takeaway, then names the scenario when the analysis returns to it ('In the migration you imagined…')."
+    author: Writes a role map before drafting. Labels the hypothetical once and keeps its owner fixed.
+    review: L2 readers lose the thread at the same transition, so it's confirmed as unclear-role. Quiet on a named callback.
+
+  - id: idiom-class
+    principle: 9
+    class: clean-band
+    defect: "You could spend a good deal of time on it. A great deal of care goes into each component."
+    clean: "You could spend hours on it. Careful judgment goes into each component."
+    author: Fixes every instance of the class, not only the flagged one.
+    review: Out of clarity-review's scope. Edit mode and the house rules handle it.
+
+  - id: locale-drift
+    principle: 10
+    class: clean-band
+    defect: "The organisation chose a new colour palette." # American-English publication
+    clean: "The organization chose a new color palette."
+    author: Searches for out-of-locale spellings before handing off.
+    review: Out of clarity-review's scope unless the publication standard is supplied, in which case it's a violation of an explicit standard.
+
+  - id: unlabeled-hypothetical
+    principle: 11
+    class: other
+    defect: "When our dashboard launched, customers kept losing their filters." # never happened
+    clean: "Imagine a dashboard that forgets your filters every time you leave it."
+    author: Labels imagined experiences.
+    review: Can't be detected from the text alone. Author-side check only.

@@ -8,7 +8,7 @@ to stdout; writes nothing.
 
 Reveal levels (what a reader has when they hit a given entity):
   L0  title + dek + excerpt          — what most readers ever see (link preview)
-  L1  L0 + the intro (to first ##)   — the "started reading" reader
+  L1  L0 + the intro (to first ## or ---) — the "started reading" reader
   L2  L0 + full body                 — the "committed" reader
 
 The script does the mechanical, deterministic part (frontmatter split, slicing,
@@ -45,14 +45,71 @@ def parse_frontmatter(text):
     return fm, text[m.end():]
 
 
+HEADING_RE = re.compile(r"^#{2,}\s")
+RULE_RE = re.compile(r"^\s*(-{3,}|\*{3,}|_{3,})\s*$")
+
+
+def is_break(line):
+    """A section boundary: a level-2+ heading or a horizontal rule (---)."""
+    return bool(HEADING_RE.match(line) or RULE_RE.match(line))
+
+
+def split_title_dek(body):
+    """For pieces without frontmatter: take a leading `# H1` as the title and
+    an immediately following all-italic paragraph as the dek (standfirst).
+    Returns (title, dek, remaining body)."""
+    lines = body.splitlines()
+    i = 0
+    while i < len(lines) and not lines[i].strip():
+        i += 1
+    title = ""
+    if i < len(lines) and re.match(r"^#\s", lines[i]):
+        title = lines[i][2:].strip()
+        i += 1
+    while i < len(lines) and not lines[i].strip():
+        i += 1
+    dek = ""
+    j = i
+    para = []
+    while j < len(lines) and lines[j].strip():
+        para.append(lines[j].strip())
+        j += 1
+    joined = " ".join(para)
+    m = re.match(r"^([*_])(.+)\1$", joined)
+    if title and m:
+        dek = m.group(2).strip()
+        i = j
+    return title, dek, "\n".join(lines[i:])
+
+
 def first_section(body):
-    """Body up to the first level-2+ heading — the lede / intro."""
+    """Body up to the first section break after some content: the intro."""
     out = []
     for ln in body.splitlines():
-        if re.match(r"^#{2,}\s", ln):
-            break
+        if is_break(ln):
+            if any(x.strip() for x in out):
+                break
+            continue  # skip a leading rule or heading
         out.append(ln)
     return "\n".join(out).strip()
+
+
+def passages(body):
+    """Split the body at headings and rules for the L2 thread probe."""
+    chunks, cur = [], []
+    for ln in body.splitlines():
+        if is_break(ln):
+            if any(x.strip() for x in cur):
+                chunks.append("\n".join(cur).strip())
+            cur = [ln] if HEADING_RE.match(ln) else []
+            continue
+        cur.append(ln)
+    if any(x.strip() for x in cur):
+        chunks.append("\n".join(cur).strip())
+    return [
+        {"n": k + 1, "opens": re.sub(r"\s+", " ", c)[:80], "words": len(c.split())}
+        for k, c in enumerate(chunks)
+    ]
 
 
 def paragraphs(text):
@@ -112,6 +169,9 @@ def main():
 
     fm, body = parse_frontmatter(raw)
     title, dek, excerpt = fm.get("title", ""), fm.get("dek", ""), fm.get("excerpt", "")
+    if not title:
+        title, h1_dek, body = split_title_dek(body)
+        dek = dek or h1_dek
     intro = first_section(body)
 
     l0 = "\n".join(
@@ -135,6 +195,7 @@ def main():
             "L2_full": l2,
         },
         "intro_paragraph_count": len(paragraphs(intro)),
+        "passages": passages(body),
         "candidate_entities": candidate_entities(intro, dek),
         "note": (
             "candidate_entities are heuristic — curate before probing. "
